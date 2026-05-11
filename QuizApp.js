@@ -11,6 +11,21 @@ const quizQuestions = [
 const askQuestion = (questionObj) => {
     const userAnswer = questionObj && questionObj.question ? questionObj.question : "Question:";
 
+    let answer = null;
+    while (true) {
+        answer = prompt(promptText);
+        if (answer === null) {
+            return false;
+        }
+        if (answer.trim() === "") {
+            alert("Please enter a non-empty answer.");
+            continue;
+        }
+        break;
+    }
 
+    const userAns = answer.trim().toLowerCase();
+    const correctAns = String(questionObj.answer).trim().toLowerCase();
+    return userAns === correctAns;
 
 }
